@@ -1,0 +1,523 @@
+{
+  "version": "0.1",
+  "contact": [
+    {
+      "sample_id": "C001",
+      "visible": "partial",
+      "contact": "air",
+      "obstruction": "grass",
+      "x": 165,
+      "y": 145
+    },
+    {
+      "sample_id": "C002",
+      "visible": "partial",
+      "contact": "air",
+      "obstruction": "grass",
+      "x": 186,
+      "y": 146
+    },
+    {
+      "sample_id": "C003",
+      "visible": "clear",
+      "contact": "air",
+      "obstruction": "light",
+      "x": 166,
+      "y": 131
+    },
+    {
+      "sample_id": "C004",
+      "visible": "partial",
+      "contact": "air",
+      "obstruction": "light",
+      "x": 161,
+      "y": 146
+    },
+    {
+      "sample_id": "C005",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 132,
+      "y": 188
+    },
+    {
+      "sample_id": "C006",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 166,
+      "y": 152
+    },
+    {
+      "sample_id": "C007",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 185,
+      "y": 133
+    },
+    {
+      "sample_id": "C008",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 190,
+      "y": 133
+    },
+    {
+      "sample_id": "C009",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 191,
+      "y": 133
+    },
+    {
+      "sample_id": "C010",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 191,
+      "y": 134
+    },
+    {
+      "sample_id": "C011",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 192,
+      "y": 134
+    },
+    {
+      "sample_id": "C012",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 207,
+      "y": 144
+    },
+    {
+      "sample_id": "C013",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 219,
+      "y": 150
+    },
+    {
+      "sample_id": "C014",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 221,
+      "y": 145
+    },
+    {
+      "sample_id": "C015",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 178,
+      "y": 155
+    },
+    {
+      "sample_id": "C016",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 180,
+      "y": 145
+    },
+    {
+      "sample_id": "C017",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 183,
+      "y": 144
+    },
+    {
+      "sample_id": "C018",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "grass",
+      "x": 205,
+      "y": 145
+    },
+    {
+      "sample_id": "C019",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "light",
+      "x": 127,
+      "y": 160
+    },
+    {
+      "sample_id": "C020",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "light",
+      "x": 150,
+      "y": 157
+    },
+    {
+      "sample_id": "C021",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "light",
+      "x": 159,
+      "y": 143
+    },
+    {
+      "sample_id": "C022",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "light",
+      "x": 176,
+      "y": 154
+    },
+    {
+      "sample_id": "C023",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "light",
+      "x": 180,
+      "y": 155
+    },
+    {
+      "sample_id": "C024",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 126,
+      "y": 190
+    },
+    {
+      "sample_id": "C025",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 128,
+      "y": 160
+    },
+    {
+      "sample_id": "C026",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 129,
+      "y": 158
+    },
+    {
+      "sample_id": "C027",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 129,
+      "y": 159
+    },
+    {
+      "sample_id": "C028",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 130,
+      "y": 160
+    },
+    {
+      "sample_id": "C029",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 131,
+      "y": 159
+    },
+    {
+      "sample_id": "C030",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 132,
+      "y": 186
+    },
+    {
+      "sample_id": "C031",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 136,
+      "y": 218
+    },
+    {
+      "sample_id": "C032",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 139,
+      "y": 186
+    },
+    {
+      "sample_id": "C033",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 165,
+      "y": 143
+    },
+    {
+      "sample_id": "C034",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 170,
+      "y": 140
+    },
+    {
+      "sample_id": "C035",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 172,
+      "y": 151
+    },
+    {
+      "sample_id": "C036",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 235,
+      "y": 147
+    },
+    {
+      "sample_id": "C037",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 247,
+      "y": 150
+    },
+    {
+      "sample_id": "C038",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 250,
+      "y": 187
+    },
+    {
+      "sample_id": "C039",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 251,
+      "y": 161
+    },
+    {
+      "sample_id": "C040",
+      "visible": "clear",
+      "contact": "ground",
+      "obstruction": "none",
+      "x": 253,
+      "y": 160
+    },
+    {
+      "sample_id": "C041",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "other",
+      "x": 131,
+      "y": 160
+    },
+    {
+      "sample_id": "C042",
+      "visible": "partial",
+      "contact": "ground",
+      "obstruction": "other",
+      "x": 164,
+      "y": 150
+    },
+    {
+      "sample_id": "C043",
+      "visible": "unreadable",
+      "contact": "unknown",
+      "obstruction": "grass",
+      "x": null,
+      "y": null
+    },
+    {
+      "sample_id": "C044",
+      "visible": "unreadable",
+      "contact": "unknown",
+      "obstruction": "light",
+      "x": null,
+      "y": null
+    },
+    {
+      "sample_id": "C045",
+      "visible": "unreadable",
+      "contact": "unknown",
+      "obstruction": "none",
+      "x": null,
+      "y": null
+    },
+    {
+      "sample_id": "C046",
+      "visible": "unreadable",
+      "contact": "unknown",
+      "obstruction": "none",
+      "x": null,
+      "y": null
+    },
+    {
+      "sample_id": "C047",
+      "visible": "unreadable",
+      "contact": "unknown",
+      "obstruction": "none",
+      "x": null,
+      "y": null
+    }
+  ],
+  "surface": [
+    {
+      "sample_id": "S001",
+      "left": "P",
+      "right": "P"
+    },
+    {
+      "sample_id": "S002",
+      "left": "P",
+      "right": "P"
+    },
+    {
+      "sample_id": "S003",
+      "left": "P",
+      "right": "P"
+    },
+    {
+      "sample_id": "S004",
+      "left": "P",
+      "right": "P"
+    },
+    {
+      "sample_id": "S005",
+      "left": "P",
+      "right": "T"
+    },
+    {
+      "sample_id": "S006",
+      "left": "P",
+      "right": "T"
+    },
+    {
+      "sample_id": "S007",
+      "left": "P",
+      "right": "T"
+    },
+    {
+      "sample_id": "S008",
+      "left": "R",
+      "right": "R"
+    },
+    {
+      "sample_id": "S009",
+      "left": "R",
+      "right": "R"
+    },
+    {
+      "sample_id": "S010",
+      "left": "R",
+      "right": "T"
+    },
+    {
+      "sample_id": "S011",
+      "left": "R",
+      "right": "U"
+    },
+    {
+      "sample_id": "S012",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S013",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S014",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S015",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S016",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S017",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S018",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S019",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S020",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S021",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S022",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S023",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S024",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S025",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S026",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S027",
+      "left": "T",
+      "right": "T"
+    },
+    {
+      "sample_id": "S028",
+      "left": "U",
+      "right": "T"
+    }
+  ]
+}

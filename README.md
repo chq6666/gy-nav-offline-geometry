@@ -1,21 +1,57 @@
 # GY-NAV Offline Geometry
 
-从 GY-NAV 独立拆出的离线 Python 几何组件。给定图像中的线段、相机高度和已知地面平面，计算线段的相对偏航角和沿地面切向的距离；也可比较多个估计共同支持的整数航向。
+把画面里的一段路径换算成**相对镜头的方向**，再判断几种估计有多少共同支持的朝向。整个工具离线运行：输入坐标和已知地面参数，输出数字，不连接游戏，也不会操作键鼠。
 
-- `camera_bearing.project`：支持 axis、surface 和 gravity 三种参考系；gravity 模式必须另给相机俯仰角和横滚角。
-- `heading_window`：计算候选航向与共同区间，保留间断，不跨空档插值。
+## 从哪里来？
 
-原始实现使用 384×224 的图像和 70° 水平视场；不要把这些参数当成通用相机标定值。结果不代表碰撞安全或导航可达性。本仓库不包含游戏客户端连接、录屏、键鼠控制、训练数据或模型权重。
+GY-NAV 原本是用《光遇》录像研究第三人称视角下的路径判断的项目。做离线回放时有个具体问题：**同一条路，在相机倾斜或地面有坡度时，屏幕上看着向右，换算到地面上究竟偏右多少？** 这个仓库抽出了当时用于比较不同几何假设的两个模块，以及可公开的人工复核标注。它不是整个 GY-NAV，也不是《光遇》官方项目。
 
-## 用合成数据跑测试
+## 可以用来做什么？
 
-Python 3.10+：
+- **复核两点对应的地面方向。** 给定两个像素点、相机离参考面的高度和已知地面法向量，`project` 返回相对偏航角及前向距离。比如：比较同一段线在两种地面坐标系里会不会被判断成不同方向。
+- **检查多个估计是否支持同一个朝向。** `candidates` 把单个偏航角变成整数角候选，`shared` 求共同支持的角度；可要求周围一圈角度也都满足条件。
+- **查看人工判读长什么样。** [标注数据及说明](annotations/README.md)含 47 条可见性、脚点及接地判读和 28 条双区域地表判读。只有标签，没有原始画面。
 
-```sh
+不适合拿来直接预测深度、寻找可走路线或控制角色，也不能判断会不会撞上障碍。代码预设图像为 **384×224**、水平视场为 **70°**；自己的相机参数不同时不要直接套用结果。
+
+## 30 秒试跑
+
+需要 Python 3.10+。下载仓库源码并在仓库根目录运行：
+
+```bash
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-## License
+也可以把下面这段存成仓库根目录的 `demo.py`，运行 `python demo.py`。示例只用合成坐标，不依赖外部图片或模型。
 
-MIT，仅适用于此包所含代码与文档。
+```python
+from gy_nav_geometry.camera_bearing import CENTER, project
+from gy_nav_geometry.heading_window import candidates, shared
+
+# 从画面下方沿中线指向更接近地平线的点。
+start = (CENTER[0], 194)
+target = (CENTER[0], 163)
+bearing = project(start, target, (0, 1, 0), 1.0, "surface")
+assert bearing is not None
+
+print(f"相对偏航：{bearing.yaw:.1f}°")  # 0.0°，正前方
+print(bearing.span > 0)                   # True，前向距离为正
+print(shared([candidates(bearing.yaw), candidates(6.0)]))
+# 两个估计都支持的整数朝向：[-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+```
+
+## 输入和输出怎么读？
+
+| 参数或输出 | 含义 |
+| --- | --- |
+| `first`、`point` | 起点和目标像素坐标，从左上角计；不是区域框。 |
+| `normal`、`height` | 在相机坐标系里的单位地面法向量，以及参考面相对相机的偏移量；地面满足 `normal · position = height`。相机坐标 +X 向右、+Y 向下、+Z 向前。 |
+| `mode` | `axis` 假定无横滚；`surface` 由拟合平面确定方向基准；`gravity` 需要额外传入独立得到的俯仰和横滚角。 |
+| `yaw`、`span` | `yaw` 是度数，正值向右；`span` 是沿参考面前向的带符号距离，以相机高度为单位。 |
+| `None` | 输入不合法或几何条件不足，例如像素越界、射线近乎平行于地面；不要当成 0°。 |
+
+## 版本与许可
+
+- **v0.1.0**：两块离线几何代码、4 项合成测试、75 条人工标注。[版本说明](CHANGELOG.md) · [GitHub Releases](https://github.com/chq6666/gy-nav-offline-geometry/releases)
+- 源码使用 [MIT](LICENSE)；自制标注使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。许可不涵盖未随附的原始录像、游戏素材或权重。
