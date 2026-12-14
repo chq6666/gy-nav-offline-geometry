@@ -1,5 +1,7 @@
 # GY-NAV Offline Geometry
 
+**简体中文** · [English](README.en.md)
+
 把画面里的一段路径换算成**相对镜头的方向**，再判断几种估计有多少共同支持的朝向。整个工具离线运行：输入坐标和已知地面参数，输出数字，不连接游戏，也不会操作键鼠。
 
 ## 从哪里来？
@@ -53,5 +55,5 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 
 ## 版本与许可
 
-- **v0.1.0**：两块离线几何代码、4 项合成测试、75 条人工标注。[版本说明](CHANGELOG.md) · [GitHub Releases](https://github.com/chq6666/gy-nav-offline-geometry/releases)
+- **v0.1.0**：两块离线几何代码、4 项合成测试、75 条人工标注。[版本说明](CHANGELOG.md) · [下载 v0.1.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.1.0)
 - 源码使用 [MIT](LICENSE)；自制标注使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。许可不涵盖未随附的原始录像、游戏素材或权重。
