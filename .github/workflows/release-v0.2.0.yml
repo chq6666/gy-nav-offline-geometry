@@ -1,0 +1,28 @@
+name: Publish v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'chq6666/gy-nav-offline-geometry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Publish annotation update at the triggering commit
+        shell: bash
+        run: |
+          if gh release view v0.2.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          gh api --method GET -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GH_REPO/contents/CHANGELOG.md" -f "ref=$GITHUB_SHA" > release-notes.md
+          gh release create v0.2.0 --target "$GITHUB_SHA" \
+            --title "GY-NAV Offline Geometry v0.2.0" --notes-file release-notes.md
