@@ -55,6 +55,6 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 
 ## Release and licenses
 
-- [v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0) adds the annotation-only door and candle box sets.
+- [v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0) adds the door and candle box sets.
 - [v0.1.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.1.0) includes the two geometry modules, four synthetic tests, and 75 manual labels. [Changelog](CHANGELOG.md)
 - Code is [MIT](LICENSE). The authored annotations are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 
