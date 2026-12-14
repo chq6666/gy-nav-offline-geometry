@@ -24,7 +24,7 @@ jobs:
           mkdir release-assets
           cd release-assets
           for name in rgb-dev-20261026.onnx rgb-dev-20261027.onnx SHA256SUMS MODEL_CARD.md; do
-            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/models/temporal-order-rgb/$name?ref=$GITHUB_SHA" > "$name"
+            curl --fail --silent --show-error --location --retry 2 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/models/temporal-order-rgb/$name" --output "$name"
           done
           sha256sum --strict -c SHA256SUMS
           gh release create v0.3.0 rgb-dev-20261026.onnx rgb-dev-20261027.onnx SHA256SUMS MODEL_CARD.md --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'v0.3.0: RGB temporal order research weights' --notes 'Two from-scratch ONNX checkpoints for offline four-frame order scoring. No training frames, recordings or input logs are included. See MODEL_CARD.md and the repository README for scope and limitations.'
