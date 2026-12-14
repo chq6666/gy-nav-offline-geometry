@@ -58,3 +58,10 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 - [v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0) adds the door and candle box sets.
 - [v0.1.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.1.0) includes the two geometry modules, four synthetic tests, and 75 manual labels. [Changelog](CHANGELOG.md)
 - Code is [MIT](LICENSE). The authored annotations are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 
+
+
+## v0.3.0: four-frame temporal order weights (experimental)
+
+- [Download the two ONNX weights](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.3.0), or see the [model card, smoke test, and SHA-256 checksums](models/temporal-order-rgb/MODEL_CARD.md).
+- Both RGB checkpoints were trained from scratch as separate cross-date development folds. Each has 31,992 parameters and is 134,808 bytes. The model takes four consecutive RGB frames and scores whether they are in the demonstrated order or reversed. Per-recording macro accuracy was 80.0% and 75.7%, respectively. There was no independent blind test.
+- **Scope and disclaimer:** The two ONNX files are the only new model assets. No training data, game screenshots, footage, or input logs are included. The author trained the weights on self-recorded gameplay from Sky: Children of the Light for non-commercial offline research. This project is not affiliated with or endorsed by NetEase or thatgamecompany. Game assets and trademarks belong to their respective rights holders; this release grants no rights to use or redistribute them. The weights are provided as is, without warranties. They do not estimate displacement or depth, issue controls, or support live navigation or game automation.

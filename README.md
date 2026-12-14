@@ -58,3 +58,10 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 - **v0.2.0**：新增 662 帧门和蜡烛框选标签，共 2,588 个框，标注与数据集。 [下载 v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0)
 - **v0.1.0**：两块离线几何代码、4 项合成测试、75 条人工标注。[版本说明](CHANGELOG.md) · [下载 v0.1.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.1.0)
 - 源码使用 [MIT](LICENSE)；自制标注使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+
+
+## v0.3.0：四帧时序判别权重（实验版）
+
+- [下载两份 ONNX 权重](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.3.0)，或查看 [模型卡、运行示例和 SHA-256](models/temporal-order-rgb/MODEL_CARD.md)。
+- 这是两份从零训练的纯 RGB 交叉开发折，每份 31,992 个参数、134,808 字节。输入是四帧连续的 RGB 图像，输出是偏向正序或倒序的分数。跨日开发评估按录像平均，分别为 80.0% 和 75.7%；没有独立盲测。
+- **使用范围与免责声明：** 本次新增模型文件只有两份权重，不附训练数据、游戏截图、视频或按键记录。模型使用项目作者自行录制的《光遇》通行画面训练，仅作非商业离线研究。本项目与网易、thatgamecompany 无关联，也不代表其认可或授权；游戏画面及商标的相关权利归其权利人。本发布不授予游戏素材的使用或再分发权。模型按现状提供，不保证准确性或适用性；它不输出位移、深度或控制指令，不用于实机导航或自动操作游戏。
