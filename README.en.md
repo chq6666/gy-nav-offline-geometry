@@ -12,7 +12,7 @@ GY-NAV started as a research project using recorded footage of *Sky: Children of
 
 - **Measure the ground heading of a segment.** Given two pixel points, a known ground-plane normal and a plane offset, `project` returns relative yaw and forward distance. For example, compare whether two ground coordinate frames give different headings for the same image segment.
 - **Find agreement between estimates.** `candidates` converts a yaw into integer heading candidates. `shared` returns their intersection and can require that a neighborhood around each returned heading also agrees.
-- **Inspect the annotation format.** The [data card](annotations/README.md) and [JSON](annotations/data.json) cover 47 manual visibility, foot-point, and ground-contact labels and 28 paired surface labels. The separate [door and candle box annotations](annotations/boxes/README.md) include 2,588 boxes across 662 labeled frames. No source images are distributed; the boxes cannot be used to train a detector on their own. These are review samples, not an independent blind test or an image training set.
+- **Inspect the annotation format.** The [data card](annotations/README.md) and [JSON](annotations/data.json) cover 47 manual visibility, foot-point, and ground-contact labels and 28 paired surface labels. The separate [door and candle box annotations](annotations/boxes/README.md) include 2,588 boxes across 662 labeled frames.
 
 This library does not estimate depth, decide where a character can walk, check obstacle clearance, or control movement. It assumes **384×224** images and a **70° horizontal field of view**. Do not apply the output directly to a different camera calibration.
 
