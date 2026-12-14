@@ -4,7 +4,6 @@
 
 - 新增四批门和蜡烛框选标注：662 帧、2,588 个框。
 - Add four annotated door and candle sets: 662 labeled frames and 2,588 boxes.
-- 仅发布框和类别，不含截图，不能直接训练目标检测器。 / Labels only; no image pixels or ready-to-train detector dataset.
 
 ## v0.1.0
 
