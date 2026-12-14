@@ -55,6 +55,6 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 
 ## 版本与许可
 
-- **v0.2.0**：新增 662 帧门和蜡烛框选标签，共 2,588 个框，仅标注。 [下载 v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0)
+- **v0.2.0**：新增 662 帧门和蜡烛框选标签，共 2,588 个框，标注与数据集。 [下载 v0.2.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.2.0)
 - **v0.1.0**：两块离线几何代码、4 项合成测试、75 条人工标注。[版本说明](CHANGELOG.md) · [下载 v0.1.0](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.1.0)
-- 源码使用 [MIT](LICENSE)；自制标注使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。许可不涵盖未随附的原始录像、游戏素材或权重。
+- 源码使用 [MIT](LICENSE)；自制标注使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
