@@ -65,3 +65,20 @@ print(shared([candidates(bearing.yaw), candidates(6.0)]))
 - [Download the two ONNX weights](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.3.0), or see the [model card, smoke test, and SHA-256 checksums](models/temporal-order-rgb/MODEL_CARD.md).
 - Both RGB checkpoints were trained from scratch as separate cross-date development folds. Each has 31,992 parameters and is 134,808 bytes. The model takes four consecutive RGB frames and scores whether they are in the demonstrated order or reversed. Per-recording macro accuracy was 80.0% and 75.7%, respectively. There was no independent blind test.
 - **Scope and disclaimer:** The two ONNX files are the only new model assets. No training data, game screenshots, footage, or input logs are included. The author trained the weights on self-recorded gameplay from Sky: Children of the Light for non-commercial offline research. This project is not affiliated with or endorsed by NetEase or thatgamecompany. Game assets and trademarks belong to their respective rights holders; this release grants no rights to use or redistribute them. The weights are provided as is, without warranties. They do not estimate displacement or depth, issue controls, or support live navigation or game automation.
+
+
+## v0.4.0: offline inference scheduling and additional research weights
+
+[Release downloads](https://github.com/chq6666/gy-nav-offline-geometry/releases/tag/v0.4.0) · [Runtime sample and tests](runtime/README.md) · [Eight-model card](models/research-weights/MODEL_CARD.md)
+
+**Generic scheduling sample.** A small standard-library-only adaptation of the GN-216 delayed duplicate request, with immutable payloads, isolated mailboxes, a physical-attempt ledger, replay accounting and five synthetic tests. Run without a game, accelerators or third-party libraries:
+```bash
+cd runtime
+python -B demo.py
+python -B -m unittest discover -s tests -v
+```
+Two historical development replay rounds on 26 December dispatched 8,950 frames under about 92.7% mean host CPU load. JPEG-ready to consumer-return p95 was 31.41/30.30 ms and maxima were 47.61/55.63 ms; capture-to-return maxima remained 120.53/115.81 ms. These are single-machine replay measurements, not independent real-world or hardware portability validation.
+
+**Additional weights.** Eight prior research checkpoints: two temporal-neighbor encoders, two hybrid RGB/bidirectional-flow order scorers, two depth students and two shape-loss variants. Input/output contracts, per-fold development metrics including negative results, checksums, teacher attribution and a synthetic CPU smoke test are included. These are not newly trained or deployed models.
+
+Code is MIT; the additional weights are for non-commercial offline research, with no warranty. This release includes no new training images, raw recordings, input logs, external teacher checkpoint or live control integrations. See the [model card](models/research-weights/MODEL_CARD.md) for limitations.

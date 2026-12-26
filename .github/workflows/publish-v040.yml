@@ -1,0 +1,42 @@
+name: Publish v0.4.0 research toolkit
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v040.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify files, run tests and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.4.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'v0.4.0 already exists; leaving it untouched.'
+            exit 0
+          fi
+          mkdir -p release-stage/runtime release-stage/models
+          cd release-stage
+          raw="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA"
+          for path in runtime/gy_nav_runtime/__init__.py runtime/gy_nav_runtime/hedge.py runtime/gy_nav_runtime/replay.py runtime/tests/test_runtime.py runtime/demo.py runtime/README.md; do
+            mkdir -p "$(dirname "$path")"
+            curl --fail --silent --show-error --location --retry 2 "$raw/$path" --output "$path"
+          done
+          curl --fail --silent --show-error --location --retry 2 "$raw/LICENSE" --output runtime/LICENSE
+          (cd runtime && python3 -B -m unittest discover -s tests -v && python3 -B demo.py)
+          (cd runtime && zip -q -r ../gy-nav-runtime-v0.4.0.zip .)
+          for path in models/research-weights/MODEL_CARD.md models/research-weights/smoke_test.py models/research-weights/SHA256SUMS models/research-weights/rank-dev-20261026.onnx models/research-weights/rank-dev-20261027.onnx models/research-weights/hybrid-dev-20261026.onnx models/research-weights/hybrid-dev-20261027.onnx models/research-weights/depth-dev-20261026.onnx models/research-weights/depth-dev-20261027.onnx models/research-weights/shape-dev-20261026.onnx models/research-weights/shape-dev-20261027.onnx; do
+            curl --fail --silent --show-error --location --retry 2 "$raw/$path" --output "models/$(basename "$path")"
+          done
+          (cd models && sha256sum --strict -c SHA256SUMS)
+          python3 -m venv verify-env
+          verify-env/bin/python -m pip install --disable-pip-version-check numpy onnxruntime opencv-python-headless
+          verify-env/bin/python -B models/smoke_test.py
+          (cd models && zip -q -r ../gy-nav-research-weights-v0.4.0.zip .)
+          gh release create v0.4.0 gy-nav-runtime-v0.4.0.zip gy-nav-research-weights-v0.4.0.zip models/*.onnx models/MODEL_CARD.md models/SHA256SUMS models/smoke_test.py --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'v0.4.0: offline inference scheduling and research weights' --notes 'Standard-library scheduling and replay sample with synthetic tests, plus eight historical non-commercial offline research ONNX checkpoints and model card. No new training images or game-control integrations. See the model card for per-fold metrics, failed experiments, teacher attribution and limitations.'
